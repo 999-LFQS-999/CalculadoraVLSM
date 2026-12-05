@@ -1,0 +1,270 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/surface_bg"
+    android:orientation="vertical"
+    tools:context=".ResultActivity">
+
+    <!-- Header de resultados -->
+    <LinearLayout
+        android:id="@+id/headerResult"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:background="@color/ipv4_primary"
+        android:gravity="center_vertical"
+        android:orientation="horizontal"
+        android:paddingHorizontal="12dp"
+        android:paddingVertical="14dp">
+
+        <ImageButton
+            android:id="@+id/btnVolver"
+            android:layout_width="40dp"
+            android:layout_height="40dp"
+            android:background="?attr/selectableItemBackgroundBorderless"
+            android:contentDescription="Volver"
+            android:src="@android:drawable/ic_menu_revert"
+            app:tint="@color/white" />
+
+        <LinearLayout
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="6dp"
+            android:layout_weight="1"
+            android:orientation="vertical">
+
+            <TextView
+                android:id="@+id/textRedBaseResultado"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:fontFamily="monospace"
+                android:textColor="@color/white"
+                android:textSize="16sp"
+                android:textStyle="bold"
+                tools:text="Red base: 192.168.1.0/24 (IPv4)" />
+
+            <TextView
+                android:id="@+id/textResumenSubredes"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:alpha="0.88"
+                android:text="Desliza horizontalmente para ver todas las columnas"
+                android:textColor="@color/white"
+                android:textSize="12sp" />
+        </LinearLayout>
+
+        <ImageButton
+            android:id="@+id/btnCompartir"
+            android:layout_width="40dp"
+            android:layout_height="40dp"
+            android:background="?attr/selectableItemBackgroundBorderless"
+            android:contentDescription="Compartir resultados"
+            android:src="@android:drawable/ic_menu_share"
+            app:tint="@color/white" />
+    </LinearLayout>
+
+    <com.google.android.material.card.MaterialCardView
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_margin="12dp"
+        android:layout_weight="1"
+        app:cardBackgroundColor="@color/card_bg"
+        app:cardCornerRadius="14dp"
+        app:cardElevation="1dp"
+        app:strokeColor="@color/card_stroke"
+        app:strokeWidth="1dp">
+
+        <HorizontalScrollView
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:padding="10dp">
+
+            <LinearLayout
+                android:layout_width="wrap_content"
+                android:layout_height="match_parent"
+                android:orientation="vertical">
+
+                <!-- Encabezado tabla IPv4 (8 columnas en azul IPv4) -->
+                <LinearLayout
+                    android:id="@+id/headerRowIPv4"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:orientation="horizontal">
+
+                    <TextView
+                        android:layout_width="@dimen/col_ipv4_nombre"
+                        android:layout_height="wrap_content"
+                        android:background="@drawable/cell_border_header_ipv4"
+                        android:gravity="center"
+                        android:padding="10dp"
+                        android:text="Nombre"
+                        android:textColor="@color/white"
+                        android:textSize="13sp"
+                        android:textStyle="bold" />
+
+                    <TextView
+                        android:layout_width="@dimen/col_ipv4_hosts"
+                        android:layout_height="wrap_content"
+                        android:background="@drawable/cell_border_header_ipv4"
+                        android:gravity="center"
+                        android:padding="10dp"
+                        android:text="Hosts req."
+                        android:textColor="@color/white"
+                        android:textSize="13sp"
+                        android:textStyle="bold" />
+
+                    <TextView
+                        android:layout_width="@dimen/col_ipv4_hosts"
+                        android:layout_height="wrap_content"
+                        android:background="@drawable/cell_border_header_ipv4"
+                        android:gravity="center"
+                        android:padding="10dp"
+                        android:text="Hosts disp."
+                        android:textColor="@color/white"
+                        android:textSize="13sp"
+                        android:textStyle="bold" />
+
+                    <TextView
+                        android:layout_width="@dimen/col_ipv4_prefijo"
+                        android:layout_height="wrap_content"
+                        android:background="@drawable/cell_border_header_ipv4"
+                        android:gravity="center"
+                        android:padding="10dp"
+                        android:text="Prefijo"
+                        android:textColor="@color/white"
+                        android:textSize="13sp"
+                        android:textStyle="bold" />
+
+                    <TextView
+                        android:layout_width="@dimen/col_ipv4_ip"
+                        android:layout_height="wrap_content"
+                        android:background="@drawable/cell_border_header_ipv4"
+                        android:gravity="center"
+                        android:padding="10dp"
+                        android:text="Red"
+                        android:textColor="@color/white"
+                        android:textSize="13sp"
+                        android:textStyle="bold" />
+
+                    <TextView
+                        android:layout_width="@dimen/col_ipv4_ip"
+                        android:layout_height="wrap_content"
+                        android:background="@drawable/cell_border_header_ipv4"
+                        android:gravity="center"
+                        android:padding="10dp"
+                        android:text="Primera IP"
+                        android:textColor="@color/white"
+                        android:textSize="13sp"
+                        android:textStyle="bold" />
+
+                    <TextView
+                        android:layout_width="@dimen/col_ipv4_ip"
+                        android:layout_height="wrap_content"
+                        android:background="@drawable/cell_border_header_ipv4"
+                        android:gravity="center"
+                        android:padding="10dp"
+                        android:text="Última IP"
+                        android:textColor="@color/white"
+                        android:textSize="13sp"
+                        android:textStyle="bold" />
+
+                    <TextView
+                        android:layout_width="@dimen/col_ipv4_ip"
+                        android:layout_height="wrap_content"
+                        android:background="@drawable/cell_border_header_ipv4"
+                        android:gravity="center"
+                        android:padding="10dp"
+                        android:text="Broadcast"
+                        android:textColor="@color/white"
+                        android:textSize="13sp"
+                        android:textStyle="bold" />
+                </LinearLayout>
+
+                <!-- Encabezado tabla IPv6 (6 columnas en púrpura IPv6) -->
+                <LinearLayout
+                    android:id="@+id/headerRowIPv6"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:orientation="horizontal"
+                    android:visibility="gone">
+
+                    <TextView
+                        android:layout_width="@dimen/col_ipv6_nombre"
+                        android:layout_height="wrap_content"
+                        android:background="@drawable/cell_border_header_ipv6"
+                        android:gravity="center"
+                        android:padding="10dp"
+                        android:text="Nombre"
+                        android:textColor="@color/white"
+                        android:textSize="13sp"
+                        android:textStyle="bold" />
+
+                    <TextView
+                        android:layout_width="@dimen/col_ipv6_prefijo"
+                        android:layout_height="wrap_content"
+                        android:background="@drawable/cell_border_header_ipv6"
+                        android:gravity="center"
+                        android:padding="10dp"
+                        android:text="Prefijo"
+                        android:textColor="@color/white"
+                        android:textSize="13sp"
+                        android:textStyle="bold" />
+
+                    <TextView
+                        android:layout_width="@dimen/col_ipv6_ip"
+                        android:layout_height="wrap_content"
+                        android:background="@drawable/cell_border_header_ipv6"
+                        android:gravity="center"
+                        android:padding="10dp"
+                        android:text="Red"
+                        android:textColor="@color/white"
+                        android:textSize="13sp"
+                        android:textStyle="bold" />
+
+                    <TextView
+                        android:layout_width="@dimen/col_ipv6_ip"
+                        android:layout_height="wrap_content"
+                        android:background="@drawable/cell_border_header_ipv6"
+                        android:gravity="center"
+                        android:padding="10dp"
+                        android:text="Primera ref."
+                        android:textColor="@color/white"
+                        android:textSize="13sp"
+                        android:textStyle="bold" />
+
+                    <TextView
+                        android:layout_width="@dimen/col_ipv6_ip"
+                        android:layout_height="wrap_content"
+                        android:background="@drawable/cell_border_header_ipv6"
+                        android:gravity="center"
+                        android:padding="10dp"
+                        android:text="Última ref."
+                        android:textColor="@color/white"
+                        android:textSize="13sp"
+                        android:textStyle="bold" />
+
+                    <TextView
+                        android:layout_width="@dimen/col_ipv6_tipo"
+                        android:layout_height="wrap_content"
+                        android:background="@drawable/cell_border_header_ipv6"
+                        android:gravity="center"
+                        android:padding="10dp"
+                        android:text="Tipo"
+                        android:textColor="@color/white"
+                        android:textSize="13sp"
+                        android:textStyle="bold" />
+                </LinearLayout>
+
+                <androidx.recyclerview.widget.RecyclerView
+                    android:id="@+id/recyclerResultados"
+                    android:layout_width="wrap_content"
+                    android:layout_height="0dp"
+                    android:layout_weight="1"
+                    tools:listitem="@layout/item_result_row_ipv4" />
+
+            </LinearLayout>
+        </HorizontalScrollView>
+    </com.google.android.material.card.MaterialCardView>
+</LinearLayout>

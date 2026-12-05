@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="ipv4_soft">#172B4D</color>
+    <color name="ipv6_soft">#2B1B4E</color>
+
+    <!-- Superficies y texto (Modo Oscuro) -->
+    <color name="surface_bg">#0F141E</color>
+    <color name="card_bg">#182130</color>
+    <color name="card_stroke">#2B374D</color>
+    <color name="text_primary">#F3F4F6</color>
+    <color name="text_secondary">#9CA3AF</color>
+    <color name="danger_red">#EF5350</color>
+
+    <color name="gray_light">#1F2937</color>
+    <color name="gray_divider">#2B374D</color>
+</resources>

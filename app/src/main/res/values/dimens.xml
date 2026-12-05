@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+
+    <!-- Anchos de columna para la tabla de resultados IPv4 (8 columnas) -->
+    <dimen name="col_ipv4_nombre">130dp</dimen>
+    <dimen name="col_ipv4_hosts">95dp</dimen>
+    <dimen name="col_ipv4_prefijo">70dp</dimen>
+    <dimen name="col_ipv4_ip">135dp</dimen>
+
+    <!-- Anchos de columna para la tabla de resultados IPv6 (6 columnas) -->
+    <dimen name="col_ipv6_nombre">130dp</dimen>
+    <dimen name="col_ipv6_prefijo">70dp</dimen>
+    <dimen name="col_ipv6_ip">220dp</dimen>
+    <dimen name="col_ipv6_tipo">150dp</dimen>
+
+</resources>

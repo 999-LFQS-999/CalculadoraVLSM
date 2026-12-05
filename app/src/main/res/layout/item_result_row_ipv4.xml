@@ -1,0 +1,103 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="wrap_content"
+    android:layout_height="wrap_content"
+    android:orientation="horizontal">
+
+    <TextView
+        android:id="@+id/cellNombre"
+        android:layout_width="@dimen/col_ipv4_nombre"
+        android:layout_height="wrap_content"
+        android:background="@drawable/cell_border"
+        android:gravity="center_vertical"
+        android:padding="9dp"
+        android:textColor="@color/text_primary"
+        android:textSize="13sp"
+        android:textStyle="bold"
+        tools:text="Sucursal A" />
+
+    <TextView
+        android:id="@+id/cellHostsReq"
+        android:layout_width="@dimen/col_ipv4_hosts"
+        android:layout_height="wrap_content"
+        android:background="@drawable/cell_border"
+        android:gravity="center"
+        android:padding="9dp"
+        android:textColor="@color/text_secondary"
+        android:textSize="13sp"
+        tools:text="100" />
+
+    <TextView
+        android:id="@+id/cellHostsDisp"
+        android:layout_width="@dimen/col_ipv4_hosts"
+        android:layout_height="wrap_content"
+        android:background="@drawable/cell_border"
+        android:gravity="center"
+        android:padding="9dp"
+        android:textColor="@color/text_primary"
+        android:textSize="13sp"
+        tools:text="126" />
+
+    <TextView
+        android:id="@+id/cellPrefijo"
+        android:layout_width="@dimen/col_ipv4_prefijo"
+        android:layout_height="wrap_content"
+        android:background="@drawable/cell_border"
+        android:fontFamily="monospace"
+        android:gravity="center"
+        android:padding="9dp"
+        android:textColor="@color/ipv4_primary"
+        android:textSize="13sp"
+        android:textStyle="bold"
+        tools:text="/25" />
+
+    <TextView
+        android:id="@+id/cellRed"
+        android:layout_width="@dimen/col_ipv4_ip"
+        android:layout_height="wrap_content"
+        android:background="@drawable/cell_border"
+        android:fontFamily="monospace"
+        android:gravity="center_vertical"
+        android:padding="9dp"
+        android:textColor="@color/text_primary"
+        android:textSize="12sp"
+        tools:text="192.168.1.0" />
+
+    <TextView
+        android:id="@+id/cellPrimeraIp"
+        android:layout_width="@dimen/col_ipv4_ip"
+        android:layout_height="wrap_content"
+        android:background="@drawable/cell_border"
+        android:fontFamily="monospace"
+        android:gravity="center_vertical"
+        android:padding="9dp"
+        android:textColor="@color/text_primary"
+        android:textSize="12sp"
+        tools:text="192.168.1.1" />
+
+    <TextView
+        android:id="@+id/cellUltimaIp"
+        android:layout_width="@dimen/col_ipv4_ip"
+        android:layout_height="wrap_content"
+        android:background="@drawable/cell_border"
+        android:fontFamily="monospace"
+        android:gravity="center_vertical"
+        android:padding="9dp"
+        android:textColor="@color/text_primary"
+        android:textSize="12sp"
+        tools:text="192.168.1.126" />
+
+    <TextView
+        android:id="@+id/cellBroadcast"
+        android:layout_width="@dimen/col_ipv4_ip"
+        android:layout_height="wrap_content"
+        android:background="@drawable/cell_border"
+        android:fontFamily="monospace"
+        android:gravity="center_vertical"
+        android:padding="9dp"
+        android:textColor="@color/text_secondary"
+        android:textSize="12sp"
+        tools:text="192.168.1.127" />
+
+</LinearLayout>

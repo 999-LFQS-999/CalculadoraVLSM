@@ -1,0 +1,80 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="wrap_content"
+    android:layout_height="wrap_content"
+    android:orientation="horizontal">
+
+    <TextView
+        android:id="@+id/cellNombre"
+        android:layout_width="@dimen/col_ipv6_nombre"
+        android:layout_height="wrap_content"
+        android:background="@drawable/cell_border"
+        android:gravity="center_vertical"
+        android:padding="9dp"
+        android:textColor="@color/text_primary"
+        android:textSize="13sp"
+        android:textStyle="bold"
+        tools:text="Sucursal A" />
+
+    <TextView
+        android:id="@+id/cellPrefijo"
+        android:layout_width="@dimen/col_ipv6_prefijo"
+        android:layout_height="wrap_content"
+        android:background="@drawable/cell_border"
+        android:fontFamily="monospace"
+        android:gravity="center"
+        android:padding="9dp"
+        android:textColor="@color/ipv6_primary"
+        android:textSize="13sp"
+        android:textStyle="bold"
+        tools:text="/64" />
+
+    <TextView
+        android:id="@+id/cellRed"
+        android:layout_width="@dimen/col_ipv6_ip"
+        android:layout_height="wrap_content"
+        android:background="@drawable/cell_border"
+        android:fontFamily="monospace"
+        android:gravity="center_vertical"
+        android:padding="9dp"
+        android:textColor="@color/text_primary"
+        android:textSize="12sp"
+        tools:text="2001:db8:acad::" />
+
+    <TextView
+        android:id="@+id/cellPrimeraRef"
+        android:layout_width="@dimen/col_ipv6_ip"
+        android:layout_height="wrap_content"
+        android:background="@drawable/cell_border"
+        android:fontFamily="monospace"
+        android:gravity="center_vertical"
+        android:padding="9dp"
+        android:textColor="@color/text_primary"
+        android:textSize="12sp"
+        tools:text="2001:db8:acad::1" />
+
+    <TextView
+        android:id="@+id/cellUltimaRef"
+        android:layout_width="@dimen/col_ipv6_ip"
+        android:layout_height="wrap_content"
+        android:background="@drawable/cell_border"
+        android:fontFamily="monospace"
+        android:gravity="center_vertical"
+        android:padding="9dp"
+        android:textColor="@color/text_primary"
+        android:textSize="12sp"
+        tools:text="2001:db8:acad::ffff" />
+
+    <TextView
+        android:id="@+id/cellTipo"
+        android:layout_width="@dimen/col_ipv6_tipo"
+        android:layout_height="wrap_content"
+        android:background="@drawable/cell_border"
+        android:gravity="center"
+        android:padding="9dp"
+        android:textColor="@color/text_secondary"
+        android:textSize="12sp"
+        tools:text="SLAAC / DHCPv6" />
+
+</LinearLayout>
