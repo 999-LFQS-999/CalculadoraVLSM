@@ -19,14 +19,14 @@
 ## 🏛️ Arquitectura: Dominio Puro Desacoplado + UI Material 3
 
 ```mermaid
-graph TD
-    subgraph UI ["CAPA DE PRESENTACIÓN (ANDROID VIEWBINDING + MATERIAL 3)"]
+flowchart TD
+    subgraph UI["CAPA DE PRESENTACIÓN (ANDROID VIEWBINDING + MATERIAL 3)"]
         A["MainActivity (Cards IPv4/IPv6 + Cargar Ejemplo + Limpiar)"]
         B["SubnetInputAdapter (RecyclerView Dinámico)"]
         C["ResultActivity (Tablas Monospace + Intent.ACTION_SEND)"]
     end
 
-    subgraph Domain ["CAPA DE DOMINIO KOTLIN PURO (logic/ & util/)"]
+    subgraph Domain["CAPA DE DOMINIO KOTLIN PURO (logic/ + util/)"]
         D["IPValidator (sealed class ValidationResult)"]
         E["VLSMCalculatorIPv4 (Enmascarado baseNetwork + RFC 3021)"]
         F["VLSMCalculatorIPv6 (BigInteger 128-bit + Compresión ::)"]
