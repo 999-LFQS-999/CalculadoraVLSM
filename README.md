@@ -1,10 +1,10 @@
 <div align="center">
 
-<img src="https://capsule-render.vercel.app/api?type=waving&color=0:0F172A,50:0284C7,100:38BDF8&height=200&section=header&text=Calculadora%20VLSM&fontSize=44&fontColor=F8FAFC&desc=Planificador%20Android%20IPv4%20(RFC%203021)%20%2B%20IPv6%20128-bit%20con%20Material%203&descSize=16&descColor=E0F2FE" width="100%" />
+<img src="https://capsule-render.vercel.app/api?type=waving&color=0:0F172A,50:0284C7,100:38BDF8&height=200&section=header&text=Calculadora%20VLSM&fontSize=44&fontColor=F8FAFC&desc=Planificador%20Android%20IPv4%20%28RFC%203021%29%20%2B%20IPv6%20128-bit%20con%20Material%203&descSize=16&descColor=E0F2FE" width="100%" />
 
 # 📱 Calculadora VLSM (IPv4 & IPv6) — Android Kotlin
 
-[![Kotlin](https://img.shields.io/badge/Kotlin-Android%20SDK-7F52FF?logo=kotlin&logoColor=white&style=for-the-badge)](https://kotlinlang.org/) [![Material 3](https://img.shields.io/badge/UI-Material%203%20DayNight-3B82F6?logo=materialdesign&logoColor=white&style=for-the-badge)](https://m3.material.io/) [![JUnit 4](https://img.shields.io/badge/Testing-JUnit%204%20(JVM%20Puro)-25A162?style=for-the-badge)](app/src/test/) [![IPv6](https://img.shields.io/badge/Protocolos-IPv4%20RFC%203021%20%2B%20IPv6%20128--bit-0EA5E9?style=for-the-badge)](#arquitectura-y-motor-matemático)
+[![Kotlin](https://img.shields.io/badge/Kotlin-Android%20SDK-7F52FF?logo=kotlin&logoColor=white&style=for-the-badge)](https://kotlinlang.org/) [![Material 3](https://img.shields.io/badge/UI-Material%203%20DayNight-3B82F6?logo=materialdesign&logoColor=white&style=for-the-badge)](https://m3.material.io/) [![JUnit 4](https://img.shields.io/badge/Testing-JUnit%204%20%28JVM%20Puro%29-25A162?style=for-the-badge)](app/src/test/) [![IPv6](https://img.shields.io/badge/Protocolos-IPv4%20RFC%203021%20%2B%20IPv6%20128--bit-0EA5E9?style=for-the-badge)](#arquitectura-y-motor-matemático)
 
 </div>
 
