@@ -4,11 +4,13 @@ import android.content.Intent
 import android.os.Build
 import android.os.Bundle
 import android.view.View
+import androidx.appcompat.app.AlertDialog
 import androidx.appcompat.app.AppCompatActivity
 import androidx.recyclerview.widget.LinearLayoutManager
 import com.example.calculadoravlsm.adapter.ResultAdapterIPv4
 import com.example.calculadoravlsm.adapter.ResultAdapterIPv6
 import com.example.calculadoravlsm.databinding.ActivityResultBinding
+import com.example.calculadoravlsm.logic.NetPlanExporter
 import com.example.calculadoravlsm.logic.SubnetResultIPv4
 import com.example.calculadoravlsm.logic.SubnetResultIPv6
 
@@ -16,6 +18,9 @@ class ResultActivity : AppCompatActivity() {
 
     private lateinit var binding: ActivityResultBinding
     private var resumenCompartir: String = ""
+    private var ciscoIosExport: String = ""
+    private var markdownExport: String = ""
+    private var csvExport: String = ""
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -30,7 +35,7 @@ class ResultActivity : AppCompatActivity() {
         binding.recyclerResultados.layoutManager = LinearLayoutManager(this)
 
         binding.btnVolver.setOnClickListener { finish() }
-        binding.btnCompartir.setOnClickListener { compartirResultados(redBase, tipo) }
+        binding.btnCompartir.setOnClickListener { mostrarMenuExportacion(redBase, tipo) }
 
         if (tipo == "IPv4") {
             binding.headerRowIPv4.visibility = View.VISIBLE
@@ -40,9 +45,14 @@ class ResultActivity : AppCompatActivity() {
             window.statusBarColor = getColor(R.color.ipv4_primary)
 
             val resultados = getSerializableList<SubnetResultIPv4>("resultadosIPv4")
-            binding.textResumenSubredes.text = "${resultados.size} subredes calculadas · Desliza horizontalmente"
+            val summaryText = construirResumenUtilizacion(redBase, resultados)
+            binding.textResumenSubredes.text = summaryText
             binding.recyclerResultados.adapter = ResultAdapterIPv4(resultados)
+
             resumenCompartir = construirTextoIPv4(redBase, resultados)
+            ciscoIosExport = NetPlanExporter.exportCiscoIosIPv4(redBase, resultados)
+            markdownExport = NetPlanExporter.exportMarkdownIPv4(redBase, resultados)
+            csvExport = NetPlanExporter.exportCsvIPv4(resultados)
         } else {
             binding.headerRowIPv4.visibility = View.GONE
             binding.headerRowIPv6.visibility = View.VISIBLE
@@ -51,10 +61,29 @@ class ResultActivity : AppCompatActivity() {
             window.statusBarColor = getColor(R.color.ipv6_primary)
 
             val resultados = getSerializableList<SubnetResultIPv6>("resultadosIPv6")
-            binding.textResumenSubredes.text = "${resultados.size} subredes calculadas · Desliza horizontalmente"
+            binding.textResumenSubredes.text = "${resultados.size} subredes IPv6 · Desliza horizontalmente"
             binding.recyclerResultados.adapter = ResultAdapterIPv6(resultados)
+
             resumenCompartir = construirTextoIPv6(redBase, resultados)
+            ciscoIosExport = NetPlanExporter.exportCiscoIosIPv6(redBase, resultados)
+            markdownExport = NetPlanExporter.exportMarkdownIPv6(redBase, resultados)
+            csvExport = ""
         }
+    }
+
+    private fun construirResumenUtilizacion(redBase: String, resultados: List<SubnetResultIPv4>): String {
+        val parts = redBase.split("/")
+        val baseIp = parts.getOrNull(0)?.trim().orEmpty()
+        val basePrefix = parts.getOrNull(1)?.trim()?.toIntOrNull()
+        if (baseIp.isNotEmpty() && basePrefix != null && basePrefix in 0..32) {
+            val stats = runCatching {
+                NetPlanExporter.analyzeIPv4Utilization(baseIp, basePrefix, resultados)
+            }.getOrNull()
+            if (stats != null) {
+                return "${resultados.size} subredes · ${stats.utilizationPercent}% usado · ${stats.freeAddresses} IPs libres"
+            }
+        }
+        return "${resultados.size} subredes calculadas · Desliza horizontalmente"
     }
 
     @Suppress("UNCHECKED_CAST", "DEPRECATION")
@@ -85,12 +114,29 @@ class ResultActivity : AppCompatActivity() {
         return sb.toString()
     }
 
-    private fun compartirResultados(redBase: String, tipo: String) {
+    private fun mostrarMenuExportacion(redBase: String, tipo: String) {
+        val labels = mutableListOf("Texto Plano", "Script Cisco IOS CLI", "Tabla Markdown")
+        val payloads = mutableListOf(resumenCompartir, ciscoIosExport, markdownExport)
+        if (csvExport.isNotEmpty()) {
+            labels.add("Tabla CSV")
+            payloads.add(csvExport)
+        }
+
+        AlertDialog.Builder(this)
+            .setTitle("Exportar / Compartir ($tipo)")
+            .setItems(labels.toTypedArray()) { _, which ->
+                compartirTexto(redBase, "${labels[which]} ($tipo)", payloads[which])
+            }
+            .setNegativeButton("Cancelar", null)
+            .show()
+    }
+
+    private fun compartirTexto(redBase: String, label: String, content: String) {
         val shareIntent = Intent(Intent.ACTION_SEND).apply {
             this.type = "text/plain"
-            putExtra(Intent.EXTRA_SUBJECT, "Tabla VLSM $tipo - $redBase")
-            putExtra(Intent.EXTRA_TEXT, resumenCompartir)
+            putExtra(Intent.EXTRA_SUBJECT, "VLSM $label - $redBase")
+            putExtra(Intent.EXTRA_TEXT, content)
         }
-        startActivity(Intent.createChooser(shareIntent, "Compartir tabla VLSM"))
+        startActivity(Intent.createChooser(shareIntent, "Compartir $label"))
     }
 }
