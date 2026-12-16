@@ -4,13 +4,15 @@
 
 # 📱 Calculadora VLSM v2.0 (Android + Web Studio en Render)
 
-[![Kotlin](https://img.shields.io/badge/Kotlin-Android%20%2B%20JVM%20Puro-7F52FF?logo=kotlin&logoColor=white&style=for-the-badge)](https://kotlinlang.org/) [![Material 3](https://img.shields.io/badge/UI-Material%203%20DayNight-3B82F6?logo=materialdesign&logoColor=white&style=for-the-badge)](https://m3.material.io/) [![Cisco IOS](https://img.shields.io/badge/Export-Cisco%20IOS%20CLI%20%2B%20CSV-0EA5E9?style=for-the-badge)](app/src/main/java/com/example/calculadoravlsm/logic/NetPlanExporter.kt) [![Render](https://img.shields.io/badge/Web%20App-Render%20Static%20Studio-06B6D4?style=for-the-badge)](render.yaml) [![Tests](https://img.shields.io/badge/Tests-52%2F52%20JUnit%204%20%2B%20Node-10B981?style=for-the-badge)](app/src/test/java/com/example/calculadoravlsm/logic/NetPlanExporterTest.kt)
+[![Kotlin](https://img.shields.io/badge/Kotlin-Android%20%2B%20JVM%20Puro-7F52FF?logo=kotlin&logoColor=white&style=for-the-badge)](https://kotlinlang.org/) [![Material 3](https://img.shields.io/badge/UI-Material%203%20DayNight-3B82F6?logo=materialdesign&logoColor=white&style=for-the-badge)](https://m3.material.io/) [![Cisco IOS](https://img.shields.io/badge/Export-Cisco%20IOS%20CLI%20%2B%20CSV-0EA5E9?style=for-the-badge)](app/src/main/java/com/example/calculadoravlsm/logic/NetPlanExporter.kt) [![Live Demo](https://img.shields.io/badge/Live%20Demo-Render%20Online-00E5FF?logo=render&logoColor=black&style=for-the-badge)](https://calculadora-vlsm-studio.onrender.com) [![Tests](https://img.shields.io/badge/Tests-52%2F52%20JUnit%204%20%2B%20Node-10B981?style=for-the-badge)](app/src/test/java/com/example/calculadoravlsm/logic/NetPlanExporterTest.kt)
 
 </div>
 
 ---
 
 ### 🌟 Resumen Ejecutivo & Propuesta Técnica
+
+🌐 **Demo Interactiva en Vivo:** [https://calculadora-vlsm-studio.onrender.com](https://calculadora-vlsm-studio.onrender.com)
 
 **Calculadora VLSM Studio v2.0** evoluciona una aplicación Android nativa para ingeniería de redes en una solución multiplataforma lista para producción y portafolio web:
 
